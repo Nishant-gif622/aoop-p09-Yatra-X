@@ -1,0 +1,13 @@
+# Compiled Java files
+*.class
+bin/
+out/
+
+# Runtime generated data & receipts
+data/*.dat
+tickets/*.txt
+
+# VS Code & OS files
+.vscode/
+.DS_Store
+Thumbs.db
