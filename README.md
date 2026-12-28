@@ -136,14 +136,14 @@ The platform ships with a **dual-interface architecture** sharing the same threa
 
 | # | Deliverable | Artifact / Source | Status |
 | :---: | :--- | :--- | :---: |
-| 01 | ☕ **Core Java Source Code** | [`src/com/yatrax/`](src/com/yatrax/) | 🟢 Completed |
-| 02 | ⚡ **Concurrency & Tatkal Engine** | [`service/`](src/com/yatrax/service/) | 🟢 Completed |
-| 03 | 🖥️ **Console Application** | [`ConsoleApp.java`](src/com/yatrax/ui/ConsoleApp.java) | 🟢 Completed |
-| 04 | 🌐 **Web Portal & REST API** | [`web/`](web/) | 🟢 Completed |
-| 05 | 🧾 **Receipts & Persistence** | [`tickets/`](tickets/) · [`storage/`](storage/) | 🟢 Completed |
+| 01 | ☕ **Core Java Source Code** | [`src/com/yatrax/`](src/com/yatrax/) | 🟠 In progress |
+| 02 | ⚡ **Concurrency & Tatkal Engine** | [`service/`](src/com/yatrax/service/) | ❌ Not started |
+| 03 | 🖥️ **Console Application** | [`ConsoleApp.java`](src/com/yatrax/ui/ConsoleApp.java) | ❌ Not Started |
+| 04 | 🌐 **Web Portal & REST API** | [`web/`](web/) |❌ Not started |
+| 05 | 🧾 **Receipts & Persistence** | [`tickets/`](tickets/) · [`storage/`](storage/) |🟠 In progress|
 | 06 | 📐 **UML Class Diagram** | [`uml.png`](docs/uml.png) | 🟢 Completed |
 | 07 | 🏗️ **System Architecture** | [`Architecture PDF`](docs/yatrax_architecture.pdf) | 🟢 Completed |
-| 08 | 📚 **Documentation & Git Workflow** | [`README.md`](README.md) | 🟢 Completed |
+| 08 | 📚 **Documentation & Git Workflow** | [`README.md`](README.md) | 🟠 In Progress |
 
 ---
 
