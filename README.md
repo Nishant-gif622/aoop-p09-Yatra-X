@@ -343,3 +343,63 @@ Made with ❤️ by Team YatraX
 **KL University, Vijayawada | B.Tech CSE**
 
 </div>
+
+## 🛠️ Technology Stack, Design Patterns & SOLID Principles
+
+### 1. Frontend & Interface Technologies
+
+| Layer | Technology / Implementation | Key Highlights |
+| :--- | :--- | :--- |
+| **Web Frontend** | Vanilla HTML5, CSS3, ES6+ JavaScript | Zero external frameworks or build tools; 100% offline-ready |
+| **3D & Motion UI** | CSS3 3D Transforms, `IntersectionObserver` | Interactive 3D Coach Seat Map, flippable E-Ticket pass, scroll-reveal & parallax hero |
+| **CLI Interface** | ANSI-colored Console (`ConsoleApp.java`) | Shares the same thread-safe Java 17 backend as the web portal |
+| **Concurrency Core** | `ReentrantLock(true)`, `ScheduledExecutorService`, `ThreadPoolExecutor` | Fair FIFO locking, 30s lock cleanup daemon, bounded Tatkal worker pool |
+
+### 2. Java Design Patterns (GoF)
+
+| Pattern | Category | Implementation | Role in Yatra-X |
+| :--- | :--- | :--- | :--- |
+| **Singleton** | Creational | `ReservationSystem` | Single shared engine managing trains, tickets, and persisted state across CLI & Web |
+| **Factory Method** | Creational | `CoachFactory` | Creates `SleeperCoach`, `ThirdACCoach`, and `SecondACCoach` from `CoachClass` |
+| **Builder** | Creational | `Ticket.Builder` | Step-by-step `Ticket` assembly (PNR, segments, passengers, fare, payment, upgrade flag) |
+| **Strategy** | Behavioral | `SeatAllocator` → `SmartGroupAllocator` | Swappable berth allocation with adjacent group seating and segment-overlap checks |
+| **Template Method** | Behavioral | `Receipt` → `BookingReceipt`, `CancellationReceipt` | Fixed formatting & `.txt` save flow (`generateAndSave()`) with custom headers/bodies |
+| **Observer** | Behavioral | `PromotionObserver` → `CascadePromotionLogger` | Decoupled live logs for `RAC → CNF`, `WL → RAC`, and auto-upgrades from `ChartService` |
+
+### 3. SOLID Principles
+
+- **S — Single Responsibility (SRP):** Focused ownership across `ReservationSystem` (booking state), `ChartService` (cancellations, charting & upgrades), `SeatLockManager` (30s locks & daemon), `TatkalEngine` (stress test), `WebServer` (HTTP/JSON), and `ConsoleApp` (CLI).
+- **O — Open/Closed (OCP):** Core engines stay closed to edits while supporting new `Coach` tiers, `Receipt` formats, or `SeatAllocator` policies.
+- **L — Liskov Substitution (LSP):** Concrete coaches and receipts safely substitute for `Coach` and `Receipt` without altering behavior.
+- **I — Interface Segregation (ISP):** Lean contracts (`SeatAllocator`, `StorageService`, `PromotionObserver`) avoid unused method implementations.
+- **D — Dependency Inversion (DIP):** High-level coordinators (`ReservationSystem`, `ChartService`) depend on abstractions rather than `FileStorageService`, `SmartGroupAllocator`, or `CascadePromotionLogger`.
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                ┌────────────────────────────────────────────────────┐
+                │              ENTRY & INTERFACE LAYER               │
+                │  ConsoleApp (CLI)  •  WebServer (HttpServer :8080) │
+                └──────────────────────────┬─────────────────────────┘
+                                           │
+                                           ▼
+                ┌────────────────────────────────────────────────────┐
+                │       CORE COORDINATOR  →  ReservationSystem       │
+                │     Singleton Facade  •  Trains, PNR & Pricing     │
+                └──────────────────────────┬─────────────────────────┘
+                                           │
+            ┌──────────────────────────────┼──────────────────────────────┐
+            ▼                              ▼                              ▼
+┌───────────────────────┐      ┌───────────────────────┐      ┌───────────────────────┐
+│    Seat Allocation    │      │ Concurrency & Tatkal  │      │  Charting & Cascades  │
+│   Strategy Pattern    │      │  Fair ReentrantLock   │      │   Observer Pattern    │
+│  SmartGroupAllocator  │      │  SeatLock & Tatkal    │      │   RAC→CNF & Upgrade   │
+└───────────────────────┘      └───────────────────────┘      └───────────────────────┘
+
+┌───────────────────────┐      ┌───────────────────────┐      ┌───────────────────────┐
+│   Domain & Coaches    │      │   E-Ticket Receipts   │      │      Persistence      │
+│   Factory & Builder   │      │    Template Method    │      │     DIP Interface     │
+│  CoachFactory/Ticket  │      │ Booking & Cancel .txt │      │  FileStorageService   │
+└───────────────────────┘      └───────────────────────┘      └───────────────────────┘
