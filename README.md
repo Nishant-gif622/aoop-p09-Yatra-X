@@ -112,7 +112,7 @@ The platform ships with a **dual-interface architecture** sharing the same threa
 <table>
 <tr>
 <td align="center" width="25%">
-<h1>8/8</h1>
+<h1>2/8</h1>
 <b>Deliverables Completed</b>
 </td>
 <td align="center" width="25%">
